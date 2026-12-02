@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karisa App & Bouquet</title>
+    <link rel="icon" href="favicon.ico">
+    
+    <!-- FontAwesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts: Playfair Display & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           RESET & BASE STYLES
+        ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            /* Background Luar Angkasa / Space Galaxy */
+            background: linear-gradient(rgba(10, 5, 25, 0.75), rgba(15, 5, 35, 0.85)), 
+                        url('assets/images/background.png') no-repeat center center fixed;
+            background-size: cover;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* =========================================
+           LAYAR PEMBUKA (WELCOME OVERLAY / AUDIO TRIGGER)
+        ========================================= */
+        #welcome-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 5, 25, 0.95);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #welcome-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .welcome-card {
+            background: rgba(20, 12, 45, 0.75);
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            border-radius: 28px;
+            padding: 40px 25px;
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 0 50px rgba(168, 85, 247, 0.4);
+            animation: pulseCard 3s infinite alternate;
+        }
+
+        @keyframes pulseCard {
+            0% { box-shadow: 0 0 30px rgba(168, 85, 247, 0.3); }
+            100% { box-shadow: 0 0 60px rgba(168, 85, 247, 0.7); }
+        }
+
+        .welcome-icon {
+            font-size: 3.5rem;
+            color: #c084fc;
+            margin-bottom: 20px;
+            animation: float 2.5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .welcome-card h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(192, 132, 252, 0.8);
+        }
+
+        .welcome-card p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .btn-enter {
+            width: 100%;
+            background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-enter:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.9);
+        }
+
+        /* =========================================
+           TOP BAR & NAVIGASI (GLASSMORPHISM)
+        ========================================= */
+        .top-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(15, 10, 30, 0.5);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-brand-group img {
+            height: 45px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-brand-text {
+            color: #d8b4fe;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-left: 5px;
+            text-shadow: 0 0 12px rgba(192, 132, 252, 0.8);
+        }
+
+        .nav-right-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .header-school-info {
+            text-align: right;
+        }
+
+        .header-school-info h2 {
+            font-size: 0.9rem;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .header-school-info p {
+            font-size: 0.75rem;
+            color: #cbd5e1;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #e2e8f0;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: rgba(147, 51, 234, 0.5);
+            border-color: #c084fc;
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(192, 132, 252, 0.5);
+        }
+
+        /* =========================================
+           KONTROL HALAMAN
+        ========================================= */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* =========================================
+           HALAMAN 1: KARTU PROFIL UTAMA (GALAXY)
+        ========================================= */
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .profile-card {
+            background: rgba(20, 12, 45, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 28px;
+            padding: 35px 25px;
+            width: 100%;
+            max-width: 520px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(147, 51, 234, 0.25), inset 0 0 20px rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .profile-img-wrapper {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-img-wrapper::before {
+            content: '';
+            position: absolute;
+            width: 155px;
+            height: 75px;
+            border: 2px solid rgba(192, 132, 252, 0.6);
+            border-radius: 50%;
+            transform: rotate(-25deg);
+            box-shadow: 0 0 15px rgba(192, 132, 252, 0.5);
+            pointer-events: none;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #c084fc;
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.8);
+            z-index: 2;
+        }
+
+        .user-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .user-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #7e22ce, #3b82f6);
+            color: #ffffff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            box-shadow: 0 0 12px rgba(126, 34, 206, 0.6);
+        }
+
+        .info-box {
+            background: rgba(10, 5, 25, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 8px 16px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+            font-size: 0.85rem;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-label i {
+            color: #c084fc;
+            width: 16px;
+            text-align: center;
+        }
+
+        .info-value {
+            color: #ffffff;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .btn-start-cosmic {
+            width: 100%;
+            background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .btn-start-cosmic:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 35px rgba(168, 85, 247, 0.9);
+            background: linear-gradient(135deg, #b865ff 0%, #7376ff 100%);
+        }
+
+        .music-toggle-btn {
+            background: rgba(168, 85, 247, 0.2);
+            border: 1px solid #c084fc;
+            color: #d8b4fe;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .music-toggle-btn:hover {
+            background: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 0 15px rgba(192, 132, 252, 0.5);
+        }
+
+        /* =========================================
+           HALAMAN 2: PRODUK / TOKO & HEADER STYLES
+        ========================================= */
+        header.toko-header {
+            background: linear-gradient(135deg, rgba(137, 94, 255, 0.3), rgba(186, 86, 226, 0.3));
+            backdrop-filter: blur(10px);
+            color: #ffffff;
+            text-align: center;
+            padding: 30px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        header.toko-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #f3e8ff;
+            text-shadow: 0 0 18px rgba(192, 132, 252, 0.7);
+            margin-bottom: 6px;
+        }
+
+        header.toko-header p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #e9d5ff;
+            opacity: 0.9;
+        }
+
+        article {
+            width: 92%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px 0;
+        }
+
+        section, aside {
+            background: rgba(20, 12, 45, 0.65);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #ffffff;
+            font-size: 1.3rem;
+        }
+
+        /* Grid Produk Responsif (Otomatis menyesuaikan HP & PC) */
+        .produk-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        @media (max-width: 992px) {
+            .produk-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .produk-container {
+                grid-template-columns: 1fr; /* Di HP jadi 1 kolom penuh ke bawah yang rapi */
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .card-img-container {
+           width: 100%;
+          background-color: rgba(10, 5, 25, 0.4);
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         overflow: hidden;
+         /* Hapus properti height tetap, biarkan menyesuaikan isi */
+        }
+
+        .card img {
+         width: 100%;
+         height: auto; /* INI KUNCINYA: Tinggi gambar akan otomatis menyesuaikan proporsi aslinya */
+         display: block;
+         object-fit: contain;
+         transition: transform 0.3s ease;
+        }
+
+         .card-body {
+         padding: 15px;
+        }
+        .badge {
+            display: inline-block;
+            background: #ff4757;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .harga-asli {
+            color: #94a3b8;
+            text-decoration: line-through;
+            font-size: 13px;
+        }
+
+        .harga {
+            color: #38bdf8;
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 3px;
+        }
+
+        .btn {
+            display: block;
+            border: none;
+            background: linear-gradient(135deg, #a855f7, #6366f1);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            text-align: center;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
+        }
+
+        /* TABEL & KERANJANG STYLES (Dibuat bisa digeser horizontal jika layar HP kecil) */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #ffffff;
+            min-width: 450px;
+        }
+
+        th, td {
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 10px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        th {
+            background: rgba(168, 85, 247, 0.4);
+        }
+
+        #cartList li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .hapus {
+            border: none;
+            background: #ef4444;
+            color: white;
+            border-radius: 5px;
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .ringkasan {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .baris-total {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .total-akhir {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .input-cosmic {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .input-cosmic:focus {
+            border-color: #c084fc;
+            box-shadow: 0 0 10px rgba(192, 132, 252, 0.4);
+        }
+
+        /* FORM DATA KONSUMEN & METODE PEMBAYARAN STYLES */
+        .checkout-form-container {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #d8b4fe;
+        }
+
+        .select-cosmic {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(15, 10, 30, 0.9);
+            color: #fff;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .select-cosmic option {
+            background: #140c2d;
+            color: #fff;
+        }
+
+        /* =========================================
+           FOOTER QUOTE
+        ========================================== */
+        footer {
+            background: rgba(10, 5, 25, 0.6);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+            text-align: center;
+            padding: 15px;
+            margin-top: auto;
+            font-size: 0.85rem;
+        }
+
+        footer span {
+            color: #c084fc;
+        }
+
+        /* KHUSUS PENYESUAIAN LAYAR HP KECIL (MAX-WIDTH 768px) */
+        @media (max-width: 768px) {
+            .top-navbar {
+                flex-direction: column;
+                gap: 10px;
+                padding: 12px 15px;
+                text-align: center;
+            }
+            .nav-right-container {
+                align-items: center;
+                width: 100%;
+            }
+            .header-school-info {
+                text-align: center;
+            }
+            .nav-brand-group img {
+                height: 38px;
+            }
+            .nav-brand-text {
+                font-size: 1rem;
+            }
+            .nav-buttons {
+                justify-content: center;
+                width: 100%;
+            }
+            header.toko-header h1 {
+                font-size: 1.7rem;
+            }
+            header.toko-header p {
+                font-size: 0.7rem;
+                letter-spacing: 2px;
+            }
+            .profile-card {
+                padding: 25px 15px;
+            }
+        }
+
+        /* ===========================
+           SHOOTING STAR & BACKGROUND EFFECTS
+        =========================== */
+        .shooting-stars {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .shooting-star {
+            position: absolute;
+            top: -250px;
+            left: calc(var(--i) * 12%);
+            width: 3px;
+            height: 220px;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,1),
+                rgba(255,255,255,.8),
+                #d946ef,
+                transparent
+            );
+            border-radius: 999px;
+            box-shadow: 0 0 8px #fff, 0 0 15px #c084fc, 0 0 30px #9333ea;
+            transform: rotate(45deg);
+            opacity: 0;
+            animation: meteor 12s linear infinite;
+            animation-delay: calc(var(--i) * 1.5s);
+        }
+
+        @keyframes meteor {
+            0% { transform: translate(300px, -300px) rotate(45deg); opacity: 0; }
+            5% { opacity: 1; }
+            20% { opacity: 1; }
+            100% { transform: translate(-1800px, 1800px) rotate(45deg); opacity: 0; }
+        }
+
+        .top-navbar, .main-container, #page-home, #page-toko, footer {
+            position: relative;
+            z-index: 2;
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .stars::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(2px 2px at 10% 20%, white, transparent),
+                radial-gradient(1.5px 1.5px at 30% 80%, #e9d5ff, transparent),
+                radial-gradient(2px 2px at 50% 40%, white, transparent),
+                radial-gradient(1.5px 1.5px at 70% 15%, #d8b4fe, transparent),
+                radial-gradient(2px 2px at 85% 70%, white, transparent),
+                radial-gradient(1.5px 1.5px at 15% 60%, #f3e8ff, transparent),
+                radial-gradient(2px 2px at 40% 10%, white, transparent),
+                radial-gradient(2px 2px at 60% 90%, #ddd6fe, transparent),
+                radial-gradient(1.5px 1.5px at 90% 35%, white, transparent),
+                radial-gradient(2px 2px at 25% 45%, #f5f3ff, transparent),
+                radial-gradient(2px 2px at 80% 55%, white, transparent),
+                radial-gradient(1.5px 1.5px at 5% 90%, #ddd6fe, transparent);
+            animation: twinkle 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: .3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: .4; transform: scale(1); }
+        }
+
+        .nebula {
+            position: fixed;
+            inset: -20%;
+            pointer-events: none;
+            z-index: -1;
+            background:
+            radial-gradient(circle at 20% 30%, rgba(168,85,247,.25), transparent 35%),
+            radial-gradient(circle at 80% 70%, rgba(59,130,246,.20), transparent 35%),
+            radial-gradient(circle at 60% 20%, rgba(236,72,153,.18), transparent 30%);
+            filter: blur(70px);
+            animation: nebulaMove 30s ease-in-out infinite alternate;
+        }
+
+        @keyframes nebulaMove {
+            0% { transform: translate(-40px, -20px) scale(1); }
+            100% { transform: translate(40px, 30px) scale(1.15); }
+        }
+
+        .aurora {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(90deg, transparent, rgba(34,211,238,.08), rgba(168,85,247,.15), transparent);
+            filter: blur(80px);
+            animation: aurora 12s ease infinite;
+        }
+
+        @keyframes aurora {
+            0% { transform: translateX(-40%); }
+            50% { transform: translateX(20%); }
+            100% { transform: translateX(40%); }
+        }
+
+        /* CONTAINER DUA TOMBOL SCROLL (ATAS & BAWAH) */
+        .scroll-btn-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 99;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .scroll-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            color: #ffffff;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scroll-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- WIDGET DUA TOMBOL SCROLL -->
+    <div class="scroll-btn-container">
+        <button class="scroll-btn" onclick="scrollUp()" title="Scroll ke atas">▲</button>
+        <button class="scroll-btn" onclick="scrollDown()" title="Scroll ke bawah">▼</button>
+    </div>
+
+    <!-- FILE AUDIO BACKGROUND -->
+    <audio id="bgMusic">
+        <source id="audioSource" src="assets/audio/BTS Mikrokosmos.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- WELCOME OVERLAY -->
+    <div id="welcome-overlay">
+        <div class="welcome-card">
+            <div class="welcome-icon">
+                <i class="fa-solid fa-compact-disc"></i>
+            </div>
+            <h1>Selamat Datang</h1>
+            <p>Klik tombol di bawah untuk masuk ke aplikasi dan memutar musik background.</p>
+            <button class="btn-enter" onclick="masukAplikasi()">
+                <i class="fa-solid fa-play"></i> MULAI
+            </button>
+        </div>
+    </div>
+
+    <!-- EFEK LATAR BELAKANG -->
+    <div class="aurora"></div>
+    <div class="nebula"></div>
+    <div class="shooting-stars">
+        <span class="shooting-star" style="--i:1;"></span>
+        <span class="shooting-star" style="--i:2;"></span>
+        <span class="shooting-star" style="--i:3;"></span>
+        <span class="shooting-star" style="--i:4;"></span>
+        <span class="shooting-star" style="--i:5;"></span>
+        <span class="shooting-star" style="--i:6;"></span>
+        <span class="shooting-star" style="--i:7;"></span>
+        <span class="shooting-star" style="--i:8;"></span>
+    </div>
+    <div class="stars"></div>
+
+    <!-- TOP NAVBAR & HEADER COMBINED -->
+    <div class="top-navbar">
+        <div class="nav-brand-group">
+            <img src="assets/images/logo-sekolah.png.png" alt="Logo Sekolah" onerror="this.src='https://via.placeholder.com/40'">
+            <img src="assets/images/logo-pondok.png" alt="Logo Pondok" onerror="this.src='https://via.placeholder.com/40'">
+            <img src="assets/images/logo-jurusan.png" alt="Logo RPL" onerror="this.src='https://via.placeholder.com/40'">
+            <img src="assets/images/K-removebg-preview.png" alt="Logo Perusahaan" onerror="this.src='https://via.placeholder.com/40'">
+            <span class="nav-brand-text">Karisa App</span>
+        </div>
+
+        <div class="nav-right-container">
+            <div class="header-school-info">
+                <h2>SMK Islam Teknologi Al-Fath</h2>
+                <p>Rekayasa Perangkat Lunak (RPL)</p>
+            </div>
+            <div class="nav-buttons">
+                <button id="nav-home" class="nav-btn active" onclick="bukaHalaman('home')">
+                    <i class="fa-solid fa-house"></i> Home
+                </button>
+                <button id="nav-mulai" class="nav-btn" onclick="bukaHalaman('toko')">
+                    <i class="fa-solid fa-rocket"></i> Toko
+                </button>
+                
+                <button id="nav-diskon" class="nav-btn" style="display:none;" onclick="scrollKe('promo')">
+                    <i class="fa-solid fa-percent"></i> Diskon
+                </button>
+                <button id="nav-kalkulator" class="nav-btn" style="display:none;" onclick="scrollKe('kalkulator-diskon')">
+                    <i class="fa-solid fa-calculator"></i> Kalkulator
+                </button>
+
+                <button id="nav-keranjang" class="nav-btn" style="display:none;" onclick="scrollKe('keranjang')">
+                    <i class="fa-solid fa-cart-shopping"></i> Keranjang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN 1: PROFIL & TOMBOL MULAI -->
+    <div id="page-home" class="page active">
+        <div class="main-container">
+            <div class="profile-card">
+                
+                <div class="profile-img-wrapper">
+                    <img src="assets/images/profil.jpg" alt="Foto Profile Karisa" class="profile-img" onerror="this.src='https://via.placeholder.com/130'">
+                </div>
+
+                <h1 class="user-name">Karisa Juli Perdini</h1>
+                <span class="user-tag">Siswi Rekayasa Perangkat Lunak</span>
+
+                <div class="info-box">
+                    <div class="info-item">
+                        <span class="info-label"><i class="fa-solid fa-mosque"></i> Ponpes</span>
+                        <span class="info-value">Pondok pesantren dzikir Al-Fath</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label"><i class="fa-solid fa-school"></i> Sekolah</span>
+                        <span class="info-value">SMK Islam Teknologi Al-Fath</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label"><i class="fa-solid fa-user"></i> Nama Lengkap</span>
+                        <span class="info-value">Karisa Juli Perdini</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label"><i class="fa-solid fa-code"></i> Jurusan</span>
+                        <span class="info-value">RPL (Rekayasa Perangkat Lunak)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label"><i class="fa-solid fa-graduation-cap"></i> Kelas</span>
+                        <span class="info-value">F/XII</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label"><i class="fa-solid fa-book-open"></i> Topik Ujikom</span>
+                        <span class="info-value">UJIKOM JURUSAN RPL</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label"><i class="fa-solid fa-calculator"></i> Judul</span>
+                        <span class="info-value">Menghitung Diskon</span>
+                    </div>
+                </div>
+
+                <button class="btn-start-cosmic" onclick="bukaHalaman('toko')">
+                    <i class="fa-solid fa-rocket"></i> MULAI APLIKASI
+                </button>
+
+                <button class="music-toggle-btn" onclick="toggleAudio()">
+                    <i class="fa-solid fa-volume-high" id="music-icon"></i> 
+                    <span id="music-text">Musik On</span>
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN 2: PRODUK / TOKO -->
+    <div id="page-toko" class="page">
+        <header class="toko-header">
+            <h1>🛍️ KARISA BOUQUET 💐</h1>
+            <p>HADIAH KECIL, MAKNA BESAR</p>
+        </header>
+
+        <article>
+            <!-- SECTION PRODUK -->
+            <section id="produk">
+                <h2>Produk Terlaris</h2>
+
+                <div class="produk-container">
+                    <div class="card">
+                        <img src="https://grafika-media.com/wp-content/uploads/2024/09/image-16.jpg" alt="Gantungan Akrilik">
+                        <div class="card-body">
+                            <span class="badge">DISKON 10%</span>
+                            <h3>GANTUNGAN AKRILIK</h3>
+                            <p>Gantungan kunci akrilik custom sesuai keinginan kalian. Cocok dijadikan hadiah kecil yang unik dan berkesan. 💎✨</p>
+                            <p class="harga-asli">Rp7.000</p>
+                            <p class="harga">Rp6.300</p>
+                            <button class="btn" onclick="addToCart('Gantungan Akrilik', 7000, 10)">Beli Sekarang</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <img src="assets/images/gantungan.jpeg" alt="Gantungan Strip">
+                        <div class="card-body">
+                            <span class="badge">DISKON 15%</span>
+                            <h3>GANTUNGAN STRIP</h3>
+                            <p>Gantungan Kunci Strip merupakan aksesori yang praktis, ringan, dan cocok digunakan sebagai hiasan kunci maupun tas. 🎀✨</p>
+                            <p class="harga-asli">Rp7.000</p>
+                            <p class="harga">Rp5.950</p>
+                            <button class="btn" onclick="addToCart('Gantungan Strip', 7000, 15)">Beli Sekarang</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <img src="https://images.tokopedia.net/img/cache/700/aphluv/1997/1/1/6e1f9e64d10f4e37a0cf2e75dbfc73f9~.jpeg.webp" alt="Bouquet Satin Merah">
+                        <div class="card-body">
+                            <span class="badge">DISKON 20%</span>
+                            <h3>BOUQUET SATIN MERAH</h3>
+                            <p>Bouquet Satin Merah dengan wrapping hitam berlis emas yang elegan, memberikan kesan mewah dan romantis. 💐✨</p>
+                            <p class="harga-asli">Rp800.000</p>
+                            <p class="harga">Rp640.000</p>
+                            <button class="btn" onclick="addToCart('Bouquet Satin Merah', 800000, 20)">Beli Sekarang</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <img src="https://s.alicdn.com/@sc04/kf/Hafa2916a0a9b48f89c6d82cbef3e3f11m.jpg" alt="Anting">
+                        <div class="card-body">
+                            <span class="badge">DISKON 12%</span>
+                            <h3>ANTING</h3>
+                            <p>Anting elegan dengan desain cantik dan berkilau, menambah kesan anggun pada penampilan Anda. ✨💎</p>
+                            <p class="harga-asli">Rp1.200.000</p>
+                            <p class="harga">Rp1.056.000</p>
+                            <button class="btn" onclick="addToCart('Anting', 1200000, 12)">Beli Sekarang</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <img src="https://tse3.mm.bing.net/th/id/OIP._H8Wlxv6AQTlsfcpvHAQkQHaHa?r=0&pid=Api&P=0&h=180" alt="Gelang">
+                        <div class="card-body">
+                            <span class="badge">DISKON 30%</span>
+                            <h3>GELANG</h3>
+                            <p>Gelang dengan desain stylish dan menawan, cocok untuk melengkapi gaya sehari-hari maupun momen spesial. ✨💖</p>
+                            <p class="harga-asli">Rp2.300.000</p>
+                            <p class="harga">Rp1.610.000</p>
+                            <button class="btn" onclick="addToCart('Gelang', 2300000, 30)">Beli Sekarang</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0wMjOGWSr4UMX4a56TykNcfhX4FzR9uqpk6lZBtfU9A&s=10" alt="Kalung">
+                        <div class="card-body">
+                            <span class="badge">DISKON 18%</span>
+                            <h3>KALUNG</h3>
+                            <p>Kalung cantik dengan desain elegan yang dapat memberikan sentuhan mewah dan mempercantik penampilan. 📿✨</p>
+                            <p class="harga-asli">Rp3.500.000</p>
+                            <p class="harga">Rp2.870.000</p>
+                            <button class="btn" onclick="addToCart('Kalung', 3500000, 18)">Beli Sekarang</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7r98v-lof6eg9utbss4b" alt="Cincin">
+                        <div class="card-body">
+                            <span class="badge">DISKON 25%</span>
+                            <h3>CINCIN</h3>
+                            <p>Cincin elegan dengan desain cantik dan berkelas, cocok digunakan untuk melengkapi penampilan sehari-hari. 💍✨</p>
+                            <p class="harga-asli">Rp1.800.000</p>
+                            <p class="harga">Rp1.350.000</p>
+                            <button class="btn" onclick="addToCart('Cincin', 1800000, 25)">Beli Sekarang</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <img src="assets/images/ChatGPT Image 4 Agu 2026, 11.34.17.png" alt="Aksesoris Kepala">
+                        <div class="card-body">
+                            <span class="badge">DISKON 22%</span>
+                            <h3>AKSESORIS KEPALA</h3>
+                            <p>Aksesoris kepala yang unik dan menawan, sangat cocok untuk acara spesial maupun cosplay. 👑✨</p>
+                            <p class="harga-asli">Rp8.050.000</p>
+                            <p class="harga">Rp6.279.000</p>
+                            <button class="btn" onclick="addToCart('Aksesoris Kepala', 8050000, 22)">Beli Sekarang</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <img src="assets/images/ChatGPT Image 4 Agu 2026, 11.37.50.png" alt="Kipas">
+                        <div class="card-body">
+                            <span class="badge">DISKON 8%</span>
+                            <h3>KIPAS</h3>
+                            <p>Kipas tradisional berdesain estetis dan cantik, cocok untuk properti foto maupun pelengkap gaya. 🪭✨</p>
+                            <p class="harga-asli">Rp3.350.000</p>
+                            <p class="harga">Rp3.082.000</p>
+                            <button class="btn" onclick="addToCart('Kipas', 3350000, 8)">Beli Sekarang</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <img src="assets/images/ChatGPT Image 4 Agu 2026, 11.39.22.png" alt="Pedang">
+                        <div class="card-body">
+                            <span class="badge">DISKON 35%</span>
+                            <h3>PEDANG</h3>
+                            <p>Replika pedang koleksi dengan detail presisi dan tampilan gagah untuk kolektor maupun dekorasi. ⚔️✨</p>
+                            <p class="harga-asli">Rp22.500.000</p>
+                            <p class="harga">Rp14.625.000</p>
+                            <button class="btn" onclick="addToCart('Pedang', 22500000, 35)">Beli Sekarang</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION KALKULATOR DISKON CEPAT -->
+            <section id="kalkulator-diskon">
+                <h2>🧮 Kalkulator Diskon Cepat</h2>
+                <p style="margin-bottom: 15px; color: #cbd5e1; font-size: 0.9rem;">Hitung potongan harga produk impian kamu secara instan!</p>
+                
+                <div style="display: flex; flex-direction: column; gap: 12px; max-width: 400px;">
+                    <div>
+                        <label style="font-weight: bold; display: block; margin-bottom: 5px; font-size: 0.85rem;">Harga Asli (Rp):</label>
+                        <input type="number" id="calcHarga" placeholder="Masukkan harga, misal: 100000" class="input-cosmic">
+                    </div>
+                    
+                    <div>
+                        <label style="font-weight: bold; display: block; margin-bottom: 5px; font-size: 0.85rem;">Persen Diskon (%):</label>
+                        <input type="number" id="calcDiskon" placeholder="Masukkan diskon, misal: 20" class="input-cosmic">
+                    </div>
+
+                    <button class="btn" onclick="hitungDiskonCepat()">Hitung Diskon</button>
+
+                    <!-- Hasil Perhitungan -->
+                    <div id="hasilKalkulator" style="display: none; background: rgba(255, 255, 255, 0.08); border: 1px solid #c084fc; border-radius: 8px; padding: 15px; margin-top: 10px;">
+                        <p style="margin-bottom: 6px; font-size: 0.9rem;">Potongan Diskon (nDiskon): <strong style="color: #ef4444;">Rp <span id="resHemat">0</span></strong></p>
+                        <p style="font-size: 1rem; font-weight: bold;">Harga Akhir (totHarga): <span style="color: #38bdf8;">Rp <span id="resAkhir">0</span></span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION PROMO -->
+            <section id="promo">
+                <h2>Promo Bulan Ini</h2>
+                <p style="color: #cbd5e1; margin-bottom: 15px; font-size: 0.9rem;">Nikmati berbagai promo menarik dari KARISA BOUQUET. Promo berlaku hingga akhir bulan.</p>
+                <div class="table-responsive">
+                    <table>
+                        <tr>
+                            <th>Produk</th>
+                            <th>Harga Asli</th>
+                            <th>Diskon</th>
+                            <th>Harga Setelah Diskon</th>
+                        </tr>
+                        <tr><td>Gantungan Akrilik</td><td>Rp7.000</td><td>10%</td><td>Rp6.300</td></tr>
+                        <tr><td>Gantungan Strip</td><td>Rp7.000</td><td>15%</td><td>Rp5.950</td></tr>
+                        <tr><td>Bouquet Satin Merah</td><td>Rp800.000</td><td>20%</td><td>Rp640.000</td></tr>
+                        <tr><td>Cincin</td><td>Rp1.800.000</td><td>25%</td><td>Rp1.350.000</td></tr>
+                        <tr><td>Kalung</td><td>Rp3.500.000</td><td>18%</td><td>Rp2.870.000</td></tr>
+                        <tr><td>Gelang</td><td>Rp2.300.000</td><td>30%</td><td>Rp1.610.000</td></tr>
+                        <tr><td>Anting</td><td>Rp1.200.000</td><td>12%</td><td>Rp1.056.000</td></tr>
+                        <tr><td>Aksesoris Kepala</td><td>Rp8.050.000</td><td>22%</td><td>Rp6.279.000</td></tr>
+                        <tr><td>Kipas</td><td>Rp3.350.000</td><td>8%</td><td>Rp3.082.000</td></tr>
+                        <tr><td>Pedang</td><td>Rp22.500.000</td><td>35%</td><td>Rp14.625.000</td></tr>
+                    </table>
+                </div>
+                <p style="margin-top: 15px; color: #cbd5e1; font-size: 13px;">💡 Setiap produk memiliki diskon yang berbeda. Diskon akan dihitung otomatis saat produk dimasukkan ke keranjang.</p>
+            </section>
+
+            <!-- SECTION KERANJANG -->
+            <section id="keranjang">
+                <h2>🛒 Keranjang Belanja</h2>
+                <div id="cartEmpty" style="text-align: center; color: #cbd5e1; padding: 20px; font-size: 0.9rem;">
+                    Keranjang masih kosong.<br>Silakan pilih produk terlebih dahulu.
+                </div>
+                <ul id="cartList" style="list-style: none; padding: 0;"></ul>
+
+                <div class="ringkasan">
+                    <div class="baris-total">
+                        <span>Subtotal:</span>
+                        <strong>Rp <span id="subtotal">0</span></strong>
+                    </div>
+                    <div class="baris-total">
+                        <span>Total Diskon:</span>
+                        <strong style="color: #ef4444;">- Rp <span id="jumlahDiskon">0</span></strong>
+                    </div>
+                    <div class="baris-total total-akhir">
+                        <span>Total:</span>
+                        <span>Rp <span id="total">0</span></span>
+                    </div>
+
+                    <!-- FORM IDENTITAS KONSUMEN & METODE PEMBAYARAN -->
+                    <div class="checkout-form-container" id="formCheckoutContainer">
+                        <h3 style="margin-bottom: 15px; color: #d8b4fe; font-size: 1.1rem;"><i class="fa-solid fa-address-card"></i> Data Pemesan & Pembayaran</h3>
+                        
+                        <div class="form-group">
+                            <label for="custNama"><i class="fa-solid fa-user"></i> Nama Lengkap:</label>
+                            <input type="text" id="custNama" class="input-cosmic" placeholder="Masukkan nama Anda">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="custPhone"><i class="fa-brands fa-whatsapp"></i> Nomor WhatsApp:</label>
+                            <input type="text" id="custPhone" class="input-cosmic" placeholder="Contoh: 081234567890">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="custAlamat"><i class="fa-solid fa-location-dot"></i> Alamat Lengkap Pengiriman:</label>
+                            <textarea id="custAlamat" class="input-cosmic" rows="3" placeholder="Jalan, RT/RW, No. Rumah, Kecamatan, Kota/Kabupaten"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="custPayment"><i class="fa-solid fa-credit-card"></i> Metode Pembayaran:</label>
+                            <select id="custPayment" class="select-cosmic">
+                                <option value="Transfer Bank (BCA)">Transfer Bank - BCA</option>
+                                <option value="Transfer Bank (Mandiri)">Transfer Bank - Mandiri</option>
+                                <option value="Transfer Bank (BRI)">Transfer Bank - BRI</option>
+                                <option value="E-Wallet (DANA)">E-Wallet - DANA</option>
+                                <option value="E-Wallet (OVO)">E-Wallet - OVO</option>
+                                <option value="E-Wallet (GoPay)">E-Wallet - GoPay</option>
+                                <option value="E-Wallet (ShopeePay)">E-Wallet - ShopeePay</option>
+                                <option value="QRIS Instan">QRIS (Semua E-Wallet / Mobile Banking)</option>
+                                <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="custCatatan"><i class="fa-solid fa-note-sticky"></i> Catatan Pesanan (Opsional):</label>
+                            <input type="text" id="custCatatan" class="input-cosmic" placeholder="Misal: Ucapan kartu, warna pita, dll.">
+                        </div>
+                    </div>
+
+                    <button class="btn" onclick="checkout()">💬 Checkout via WhatsApp</button>
+                    <button class="btn" style="background: #475569;" onclick="clearCart()">Kosongkan Keranjang</button>
+                </div>
+            </section>
+
+            <!-- SECTION KONTAK -->
+            <section id="kontak">
+                <h2>Hubungi Kami</h2>
+                <p style="color: #cbd5e1; margin-bottom: 10px; font-size: 0.9rem;">Kami siap melayani kebutuhan pesanan Anda.</p>
+                <p style="line-height: 1.8; font-size: 0.9rem;">
+                    📍 Alamat : JL. Ciaul Pasir RT 04 RW 09<br>
+                    📞 Telepon : 0838-7344-5691<br>
+                    📧 Email : karisajuliperdini@gmail.com
+                </p>
+                <br>
+                <a href="https://www.instagram.com/izakielcloud/" target="_blank" class="btn" style="width: auto; display: inline-block; padding: 10px 20px;">Kunjungi Instagram</a>
+            </section>
+
+            <aside>
+                <h3 style="font-size: 1.1rem; color: #fff; margin-bottom: 10px;">Keuntungan Belanja di KARISA BOUQUET</h3>
+                <ul style="margin-left: 20px; line-height: 1.8; font-size: 0.9rem; color: #cbd5e1;">
+                    <li>Produk Original</li>
+                    <li>Harga Terjangkau</li>
+                    <li>Gratis Ongkir Pilihan</li>
+                    <li>Pembayaran Aman</li>
+                    <li>Layanan Pelanggan 24 Jam</li>
+                </ul>
+            </aside>
+        </article>
+    </div>
+
+    <!-- FOOTER QUOTE -->
+    <footer>
+        <span>✦</span> &copy;2026 Karisa App | SMK Islam Teknologi Al-Fath <span>✦</span>
+    </footer>
+
+    <!-- JAVASCRIPT AUDIO, NAVIGASI, KERANJANG & SCROLL NAIK/TURUN -->
+    <script>
+        const audio = document.getElementById("bgMusic");
+        const audioSource = document.getElementById("audioSource");
+        const musicIcon = document.getElementById("music-icon");
+        const musicText = document.getElementById("music-text");
+
+        const playlist = [
+            "assets/audio/BTS Mikrokosmos.mp3",
+            "assets/audio/BTS 00_00 (Zero OClock) Easy Lyrics.mp3",
+            "assets/audio/Magic Shop.mp3",
+            "assets/audio/BTS Spring Day Easy Lyrics.mp3"
+        ];
+
+        let currentTrack = 0;
+
+        function playTrack(index) {
+            currentTrack = index;
+            audioSource.src = playlist[currentTrack];
+            audio.load();
+            
+            audio.play().then(() => {
+                musicIcon.className = "fa-solid fa-volume-high";
+                musicText.innerText = "Musik On";
+            }).catch(error => {
+                console.log("Gagal memutar lagu:", error);
+            });
+        }
+
+        audio.addEventListener("ended", function() {
+            currentTrack++;
+            if (currentTrack >= playlist.length) {
+                currentTrack = 0;
+            }
+            playTrack(currentTrack);
+        });
+
+        function masukAplikasi() {
+            document.getElementById("welcome-overlay").classList.add("hidden");
+            playTrack(0);
+        }
+
+        function toggleAudio() {
+            if (audio.paused) {
+                audio.play();
+                musicIcon.className = "fa-solid fa-volume-high";
+                musicText.innerText = "Musik On";
+            } else {
+                audio.pause();
+                musicIcon.className = "fa-solid fa-volume-xmark";
+                musicText.innerText = "Musik Off";
+            }
+        }
+
+        function bukaHalaman(namaHalaman) {
+            const pageHome = document.getElementById('page-home');
+            const pageToko = document.getElementById('page-toko');
+            const navHome = document.getElementById('nav-home');
+            const navMulai = document.getElementById('nav-mulai');
+            const navDiskon = document.getElementById('nav-diskon');
+            const navKalkulator = document.getElementById('nav-kalkulator');
+            const navKeranjang = document.getElementById('nav-keranjang');
+
+            if (namaHalaman === 'home') {
+                pageHome.classList.add('active');
+                pageToko.classList.remove('active');
+                
+                navHome.classList.add('active');
+                navMulai.classList.remove('active');
+                navDiskon.style.display = 'none';
+                navKalkulator.style.display = 'none';
+                navKeranjang.style.display = 'none';
+
+                audio.play().then(() => {
+                    musicIcon.className = "fa-solid fa-volume-high";
+                    musicText.innerText = "Musik On";
+                }).catch(err => console.log(err));
+
+            } else if (namaHalaman === 'toko') {
+                pageHome.classList.remove('active');
+                pageToko.classList.add('active');
+
+                navHome.classList.remove('active');
+                navMulai.classList.add('active');
+                navDiskon.style.display = 'inline-flex';
+                navKalkulator.style.display = 'inline-flex';
+                navKeranjang.style.display = 'inline-flex';
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function scrollKe(idElement) {
+            document.getElementById(idElement).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        let cart = [];
+
+        function formatRupiah(angka) {
+            return angka.toLocaleString("id-ID");
+        }
+
+        function hitungHargaDiskon(harga, persen) {
+            return Math.round(harga - (harga * persen / 100));
+        }
+
+        function addToCart(name, price, diskon) {
+            cart.push({ name: name, price: price, diskon: diskon });
+            renderCart();
+            scrollKe("keranjang");
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            renderCart();
+        }
+
+        function clearCart() {
+            if (cart.length === 0) {
+                alert("Keranjang sudah kosong.");
+                return;
+            }
+            if (confirm("Apakah kamu yakin ingin mengosongkan keranjang?")) {
+                cart = [];
+                renderCart();
+            }
+        }
+
+        function renderCart() {
+            const list = document.getElementById("cartList");
+            const empty = document.getElementById("cartEmpty");
+            const formContainer = document.getElementById("formCheckoutContainer");
+            const subtotalElement = document.getElementById("subtotal");
+            const jumlahDiskonElement = document.getElementById("jumlahDiskon");
+            const totalElement = document.getElementById("total");
+
+            list.innerHTML = "";
+
+            if (cart.length === 0) {
+                empty.style.display = "block";
+                formContainer.style.display = "none";
+                subtotalElement.innerText = "0";
+                jumlahDiskonElement.innerText = "0";
+                totalElement.innerText = "0";
+                return;
+            }
+
+            empty.style.display = "none";
+            formContainer.style.display = "block";
+            let subtotal = 0;
+            let totalSetelahDiskon = 0;
+
+            cart.forEach((item, index) => {
+                subtotal += item.price;
+                const hargaDiskon = hitungHargaDiskon(item.price, item.diskon);
+                totalSetelahDiskon += hargaDiskon;
+
+                const li = document.createElement("li");
+                li.innerHTML = `
+                    <div class="item-info">
+                        <strong>${item.name}</strong><br>
+                        <span style="color: #38bdf8; font-weight: bold;">Rp ${formatRupiah(hargaDiskon)}</span>
+                        <span style="display: block; color: #cbd5e1; font-size: 11px;">Harga Asli: Rp ${formatRupiah(item.price)} | Diskon: ${item.diskon}%</span>
+                    </div>
+                    <button class="hapus" onclick="removeItem(${index})">Hapus</button>
+                `;
+                list.appendChild(li);
+            });
+
+            const totalDiskon = subtotal - totalSetelahDiskon;
+            subtotalElement.innerText = formatRupiah(subtotal);
+            jumlahDiskonElement.innerText = formatRupiah(totalDiskon);
+            totalElement.innerText = formatRupiah(totalSetelahDiskon);
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Keranjang masih kosong. Silakan pilih produk terlebih dahulu.");
+                return;
+            }
+
+            const nama = document.getElementById("custNama").value.trim();
+            const phone = document.getElementById("custPhone").value.trim();
+            const alamat = document.getElementById("custAlamat").value.trim();
+            const payment = document.getElementById("custPayment").value;
+            const catatan = document.getElementById("custCatatan").value.trim();
+
+            if (!nama || !phone || !alamat) {
+                alert("Mohon lengkapi Identitas Konsumen (Nama, Nomor WhatsApp, dan Alamat Lengkap) terlebih dahulu!");
+                return;
+            }
+
+            let message = "Halo KARISA BOUQUET, saya ingin memesan produk berikut:%0A%0A";
+            message += "📋 *DATA KONSUMEN*%0A";
+            message += `• Nama: ${nama}%0A`;
+            message += `• No. WA: ${phone}%0A`;
+            message += `• Alamat Pengiriman: ${alamat}%0A`;
+            message += `• Metode Pembayaran: ${payment}%0A`;
+            if (catatan) {
+                message += `• Catatan: ${catatan}%0A`;
+            }
+            message += "%0A🛒 *RINCIAN PESANAN*%0A";
+
+            let subtotal = 0;
+            let totalDiskon = 0;
+            let totalAkhir = 0;
+
+            cart.forEach((item, index) => {
+                subtotal += item.price;
+                const hargaDiskon = hitungHargaDiskon(item.price, item.diskon);
+                const nominalDiskon = item.price - hargaDiskon;
+                totalDiskon += nominalDiskon;
+                totalAkhir += hargaDiskon;
+
+                message += `${index + 1}. ${item.name}%0A`;
+                message += `   Harga Asli: Rp ${formatRupiah(item.price)}%0A`;
+                message += `   Diskon: ${item.diskon}%25 (Hemat: Rp ${formatRupiah(nominalDiskon)})%0A`;
+                message += `   Harga Akhir: Rp ${formatRupiah(hargaDiskon)}%0A`;
+            });
+
+            message += "%0A====================%0A";
+            message += `Subtotal: Rp ${formatRupiah(subtotal)}%0A`;
+            message += `Total Diskon: Rp ${formatRupiah(totalDiskon)}%0A`;
+            message += `*TOTAL PEMBAYARAN: Rp ${formatRupiah(totalAkhir)}*%0A====================%0A%0A`;
+            message += "Mohon konfirmasi ketersediaan produk dan petunjuk pembayaran selanjutnya. Terima kasih!";
+
+            const noToko = "6283873445691";
+            window.open("https://wa.me/" + noToko + "?text=" + message, "_blank");
+        }
+
+        /* KALKULATOR DISKON */
+        function hitungDiskonCepat() {
+            var hargaInput = parseFloat(document.getElementById('calcHarga').value);
+            var diskonInput = parseFloat(document.getElementById('calcDiskon').value);
+            var boxHasil = document.getElementById('hasilKalkulator');
+
+            if (isNaN(hargaInput) || isNaN(diskonInput) || hargaInput <= 0 || diskonInput < 0) {
+                alert('Harap masukkan harga dan diskon yang benar!');
+                boxHasil.style.display = 'none';
+                return;
+            }
+
+            if (diskonInput >= 100) {
+                alert('Diskon tidak boleh 100% atau lebih!');
+                boxHasil.style.display = 'none';
+            } else {
+                var nDiskon = (hargaInput * diskonInput) / 100;
+                var totHarga = hargaInput - nDiskon;
+
+                document.getElementById('resHemat').innerText = formatRupiah(nDiskon);
+                document.getElementById('resAkhir').innerText = formatRupiah(totHarga);
+                boxHasil.style.display = 'block';
+            }
+        }
+
+        renderCart();
+
+        function getTargetPositions() {
+            const activePage = document.querySelector('.page.active');
+            if (!activePage) return [];
+
+            let positions = [0];
+
+            if (activePage.id === 'page-toko') {
+                const header = document.querySelector('.toko-header');
+                if (header) positions.push(header.offsetTop - 80);
+
+                const cards = Array.from(activePage.querySelectorAll('.produk-container .card'));
+                for (let i = 0; i < cards.length; i += 3) {
+                    positions.push(cards[i].offsetTop - 90);
+                }
+
+                const sections = Array.from(activePage.querySelectorAll('section:not(#produk), aside'));
+                sections.forEach(sec => {
+                    positions.push(sec.offsetTop - 80);
+                });
+            } else {
+                const profileCard = activePage.querySelector('.profile-card');
+                if (profileCard) positions.push(profileCard.offsetTop - 80);
+            }
+
+            const footer = document.querySelector('footer');
+            if (footer) positions.push(footer.offsetTop - 80);
+
+            positions = positions.sort((a, b) => a - b).filter((pos, index, self) => 
+                index === 0 || pos > self[index - 1] + 30
+            );
+
+            return positions;
+        }
+
+        function scrollDown() {
+            const positions = getTargetPositions();
+            const currentScroll = window.scrollY;
+            
+            let nextPos = top = null;
+            for (let i = 0; i < positions.length; i++) {
+                if (positions[i] > currentScroll + 25) {
+                    nextPos = positions[i];
+                    break;
+                }
+            }
+
+            if (nextPos !== null) {
+                window.scrollTo({ top: nextPos, behavior: 'smooth' });
+            } else {
+                window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+            }
+        }
+
+        function scrollUp() {
+            const positions = getTargetPositions();
+            const currentScroll = window.scrollY;
+            
+            let prevPos = null;
+            for (let i = positions.length - 1; i >= 0; i--) {
+                if (positions[i] < currentScroll - 25) {
+                    prevPos = positions[i];
+                    break;
+                }
+            }
+
+            if (prevPos !== null) {
+                window.scrollTo({ top: prevPos, behavior: 'smooth' });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
